@@ -1,0 +1,40 @@
+{
+  "name": "sumi",
+  "version": "0.1.0",
+  "description": "Retrieve, analyze and store your digital life",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "dist/entrypoints/cli/index.js",
+  "bin": {
+    "sumi": "./dist/entrypoints/cli/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/entrypoints/cli/index.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.80.0",
+    "commander": "^13.1.0",
+    "dotenv": "^17.3.1",
+    "ink": "^6.8.0",
+    "ink-spinner": "^5.0.0",
+    "open": "^10.1.0",
+    "openai": "^6.33.0",
+    "react": "^19.2.4"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.2",
+    "@types/node": "^22.13.14",
+    "@types/react": "^19.2.14",
+    "ink-testing-library": "^4.0.0",
+    "prettier": "3.8.1",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^4.1.2"
+  }
+}
