@@ -43,6 +43,11 @@ export type Events = {
   "analyze:start": { filepath: string };
   "analyze:complete": { outputPath: string };
 
+  // Delete (bulk delete flow)
+  "delete:start": { source: string; resource: string; count: number };
+  "delete:progress": { deleted: number; failed: number; total: number; title: string };
+  "delete:complete": { deleted: number; failed: number; total: number };
+
   // Simple output (one-shot)
   "output:json": { data: unknown };
   "output:text": { text: string };

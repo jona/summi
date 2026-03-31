@@ -20,6 +20,7 @@ import { analyze } from "../../commands/analyze.js";
 import { crawl } from "../../commands/crawl.js";
 import { exportDocs } from "../../commands/export.js";
 import { init } from "../../commands/init.js";
+import { deleteXBookmarks } from "../../commands/delete.js";
 
 const program = new Command();
 
@@ -129,6 +130,17 @@ program
     )
   );
 
+// --- Destructive ---
+
+const del = program.command("delete").description("Delete data from a source");
+const delX = del.command("x").description("Delete from X");
+delX
+  .command("bookmarks")
+  .description("Delete bookmarks from X (max 50)")
+  .option("--limit <n>", "Max bookmarks to delete (max 50)", parseInt)
+  .option("--since <duration>", "Only bookmarks after duration (e.g. 3d)")
+  .action(wrap((opts) => deleteXBookmarks(opts)));
+
 // --- Utilities ---
 
 program
@@ -180,6 +192,14 @@ function mountPlain(): () => void {
         process.stderr.write("(dry run — no documents written)\n");
       process.stderr.write(`Run: ${p.run.runId}\n`);
     },
+    "delete:start": (p: { source: string; resource: string; count: number }) =>
+      process.stderr.write(`Deleting ${p.count} ${p.resource} from ${p.source}...\n`),
+    "delete:progress": (p: { deleted: number; failed: number; total: number; title: string }) =>
+      process.stderr.write(
+        `  ${p.title}: ${p.deleted + p.failed}/${p.total} (${p.failed} failed)\n`
+      ),
+    "delete:complete": (p: { deleted: number; failed: number; total: number }) =>
+      process.stderr.write(`Done: ${p.deleted} deleted, ${p.failed} failed\n`),
     "thread:status": (p: { threadId: string; title: string; step: string; detail?: string }) =>
       process.stderr.write(
         `  [${p.threadId}] ${p.title}: ${p.step}${p.detail ? ` ${p.detail}` : ""}\n`

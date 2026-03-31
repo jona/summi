@@ -4,12 +4,14 @@ import Spinner from "ink-spinner";
 import { bus } from "../../events.js";
 import { IngestView } from "./components/ingest-view.js";
 import { LoginView } from "./components/login-view.js";
+import { DeleteView } from "./components/delete-view.js";
 import { formatTable } from "./format-table.js";
 
 type ViewState =
   | { type: "idle" }
   | { type: "ingest"; source: string; resource: string }
   | { type: "login" }
+  | { type: "delete"; source: string; resource: string }
   | { type: "export"; exporter: string; total: number; exported: number; skipped: number; done: boolean }
   | { type: "analyze"; filepath: string; outputPath?: string }
   | { type: "json"; data: unknown }
@@ -27,6 +29,10 @@ export function App({ run }: { run: () => Promise<void> }) {
     // Ingest events → switch to ingest view
     const onIngestFetching = (p: { source: string; resource: string }) =>
       setView({ type: "ingest", source: p.source, resource: p.resource });
+
+    // Delete events → switch to delete view
+    const onDeleteStart = (p: { source: string; resource: string; count: number }) =>
+      setView({ type: "delete", source: p.source, resource: p.resource });
 
     // Auth events → switch to login view
     const onAuthAlreadyLoggedIn = () => setView({ type: "login" });
@@ -82,6 +88,7 @@ export function App({ run }: { run: () => Promise<void> }) {
       setTimeout(() => exit(), 16);
     };
 
+    bus.on("delete:start", onDeleteStart);
     bus.on("ingest:fetching", onIngestFetching);
     bus.on("auth:already-logged-in", onAuthAlreadyLoggedIn);
     bus.on("auth:browser-opening", onAuthBrowserOpening);
@@ -112,6 +119,7 @@ export function App({ run }: { run: () => Promise<void> }) {
       });
 
     return () => {
+      bus.off("delete:start", onDeleteStart);
       bus.off("ingest:fetching", onIngestFetching);
       bus.off("auth:already-logged-in", onAuthAlreadyLoggedIn);
       bus.off("auth:browser-opening", onAuthBrowserOpening);
@@ -149,6 +157,9 @@ function ViewRenderer({ view }: { view: ViewState }) {
 
     case "login":
       return <LoginView />;
+
+    case "delete":
+      return <DeleteView source={view.source} resource={view.resource} />;
 
     case "export":
       if (view.done) {
