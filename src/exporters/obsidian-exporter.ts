@@ -12,12 +12,21 @@ import {
   readKeywords,
   readClassification,
 } from "../store/store.js";
-import { slugify } from "../store/slugify.js";
 import {
   matchRoute,
   loadRoutes,
   type RoutesConfig,
 } from "../routes/matcher.js";
+
+const MAX_FOLDER_NAME_LENGTH = 100;
+
+function sanitizeTitle(title: string): string {
+  return title
+    .replace(/[<>:"/\\|?*]+/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, MAX_FOLDER_NAME_LENGTH);
+}
 
 export class ObsidianExporter implements Exporter {
   readonly name = "obsidian";
@@ -53,62 +62,53 @@ export class ObsidianExporter implements Exporter {
       };
     }
 
-    const outDir = join(this.vaultPath, resolvedPath);
-    mkdirSync(outDir, { recursive: true });
+    const folderName = sanitizeTitle(doc.title);
+    const docDir = join(this.vaultPath, resolvedPath, folderName);
+    mkdirSync(docDir, { recursive: true });
 
-    const filename = slugify(doc.title) + ".md";
     const tags = doc.tags.map((t) => `${this.tagPrefix}${t}`);
 
-    let body = "";
-
-    // Frontmatter
-    body += "---\n";
-    body += `source: "${doc.sourceUrl}"\n`;
-    if (doc.author) body += `author: "${doc.author}"\n`;
-    if (doc.createdAt) body += `created: "${doc.createdAt}"\n`;
-    body += `captured: "${doc.capturedAt}"\n`;
-    body += `tags: [${tags.map((t) => `"${t}"`).join(", ")}]\n`;
+    // Build frontmatter
+    let frontmatter = "---\n";
+    frontmatter += `source: "${doc.sourceUrl}"\n`;
+    if (doc.author) frontmatter += `author: "${doc.author}"\n`;
+    if (doc.createdAt) frontmatter += `created: "${doc.createdAt}"\n`;
+    frontmatter += `captured: "${doc.capturedAt}"\n`;
+    frontmatter += `tags: [${tags.map((t) => `"${t}"`).join(", ")}]\n`;
     if (keywords.length > 0)
-      body += `keywords: [${keywords.map((k) => `"${k}"`).join(", ")}]\n`;
+      frontmatter += `keywords: [${keywords.map((k) => `"${k}"`).join(", ")}]\n`;
     if (classification.contentType)
-      body += `content_type: "${classification.contentType}"\n`;
+      frontmatter += `content_type: "${classification.contentType}"\n`;
     if (classification.sourceType)
-      body += `source_type: "${classification.sourceType}"\n`;
+      frontmatter += `source_type: "${classification.sourceType}"\n`;
     if (classification.resourceType)
-      body += `resource_type: "${classification.resourceType}"\n`;
+      frontmatter += `resource_type: "${classification.resourceType}"\n`;
     if (classification.sentiment)
-      body += `sentiment: "${classification.sentiment}"\n`;
-    if (classification.depth) body += `depth: "${classification.depth}"\n`;
+      frontmatter += `sentiment: "${classification.sentiment}"\n`;
+    if (classification.depth) frontmatter += `depth: "${classification.depth}"\n`;
     if (classification.audienceLevel)
-      body += `audience_level: "${classification.audienceLevel}"\n`;
+      frontmatter += `audience_level: "${classification.audienceLevel}"\n`;
     if (classification.temporalRelevance)
-      body += `temporal_relevance: "${classification.temporalRelevance}"\n`;
+      frontmatter += `temporal_relevance: "${classification.temporalRelevance}"\n`;
     if (classification.actionability)
-      body += `actionability: "${classification.actionability}"\n`;
-    if (classification.domain) body += `domain: "${classification.domain}"\n`;
-    body += "---\n\n";
+      frontmatter += `actionability: "${classification.actionability}"\n`;
+    if (classification.domain) frontmatter += `domain: "${classification.domain}"\n`;
+    frontmatter += "---\n\n";
 
-    // Content
-    body += doc.content;
+    // raw.md — frontmatter + content
+    writeFileSync(join(docDir, "raw.md"), frontmatter + doc.content, "utf-8");
 
-    // Analysis
+    // analysis.md
     if (analysis) {
-      body += "\n\n---\n\n## Analysis\n\n";
-      body += analysis;
+      writeFileSync(join(docDir, "analysis.md"), frontmatter + analysis, "utf-8");
     }
 
     // References
     if (refs.length > 0) {
-      body += "\n\n---\n\n## References\n\n";
       for (const ref of refs) {
-        const refFilename = ref.filename.replace(/\.md$/, "");
-        body += `- [[${refFilename}]]\n`;
-
-        writeFileSync(join(outDir, ref.filename), ref.content, "utf-8");
+        writeFileSync(join(docDir, ref.filename), ref.content, "utf-8");
       }
     }
-
-    writeFileSync(join(outDir, filename), body, "utf-8");
 
     const titles = this.exportedByPath.get(resolvedPath) ?? [];
     titles.push(doc.title);
@@ -122,8 +122,8 @@ export class ObsidianExporter implements Exporter {
     for (const [routePath, titles] of this.exportedByPath) {
       let moc = "# Sumi Index\n\n";
       for (const title of titles) {
-        const filename = slugify(title);
-        moc += `- [[${filename}|${title}]]\n`;
+        const folderName = sanitizeTitle(title);
+        moc += `- [[${folderName}/analysis|${title}]]\n`;
       }
 
       const outDir = join(this.vaultPath, routePath);
