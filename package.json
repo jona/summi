@@ -1,7 +1,7 @@
 {
   "name": "sumi",
   "version": "0.1.0",
-  "description": "Retrieve, analyze and store your digital life",
+  "description": "Summarize your digital life",
   "license": "ISC",
   "author": "",
   "type": "module",
