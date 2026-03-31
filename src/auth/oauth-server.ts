@@ -21,6 +21,7 @@ export function waitForCallback(expectedState: string): Promise<string> {
 
     const timeout = setTimeout(() => {
       server?.close();
+      server?.closeAllConnections();
       reject(
         new Error(
           "Authorization timed out. No callback received within 2 minutes."
@@ -44,7 +45,7 @@ export function waitForCallback(expectedState: string): Promise<string> {
       if (error) {
         const description = url.searchParams.get("error_description") ?? error;
         res.writeHead(400, { "Content-Type": "text/html", Connection: "close" });
-        res.end(ERROR_HTML(description));
+        res.end(ERROR_HTML(description), () => server.closeAllConnections());
         clearTimeout(timeout);
         server.close();
         reject(new Error(`Authorization denied: ${description}`));
@@ -53,7 +54,7 @@ export function waitForCallback(expectedState: string): Promise<string> {
 
       if (state !== expectedState) {
         res.writeHead(400, { "Content-Type": "text/html", Connection: "close" });
-        res.end(ERROR_HTML("State mismatch — possible CSRF attack."));
+        res.end(ERROR_HTML("State mismatch — possible CSRF attack."), () => server.closeAllConnections());
         clearTimeout(timeout);
         server.close();
         reject(new Error("State mismatch — possible CSRF attack."));
@@ -62,7 +63,7 @@ export function waitForCallback(expectedState: string): Promise<string> {
 
       if (!code) {
         res.writeHead(400, { "Content-Type": "text/html", Connection: "close" });
-        res.end(ERROR_HTML("No authorization code received."));
+        res.end(ERROR_HTML("No authorization code received."), () => server.closeAllConnections());
         clearTimeout(timeout);
         server.close();
         reject(new Error("No authorization code received."));
@@ -70,7 +71,7 @@ export function waitForCallback(expectedState: string): Promise<string> {
       }
 
       res.writeHead(200, { "Content-Type": "text/html", Connection: "close" });
-      res.end(SUCCESS_HTML);
+      res.end(SUCCESS_HTML, () => server.closeAllConnections());
       clearTimeout(timeout);
       server.close();
       resolve(code);
