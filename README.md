@@ -1,6 +1,6 @@
 # sumi
 
-CLI tool that ingests content from data sources, follows links, analyzes via LLM, and exports to knowledge bases.
+Retrieve, analyze, and store your digital life. Ingests content from data sources, follows links, analyzes via LLM, and exports to knowledge bases.
 
 ## Install
 
@@ -10,14 +10,20 @@ npm install
 
 Requires Node.js 22+.
 
-## Auth
+## Setup
 
 ```bash
+# Initialize config at ~/.sumi/config.json
+sumi init
+
 # Set your X Developer App client ID
 export X_APP_CLIENT_ID=your_client_id
 
 # Login via OAuth 2.0
 sumi login
+
+# Clear credentials
+sumi logout
 ```
 
 ## Commands
@@ -36,8 +42,9 @@ sumi get x bookmarks --limit 10 --since 3d
 # Extract content from a URL (requires agent-browser)
 sumi crawl https://example.com/article
 
-# Write a document to storage
+# Write a document to storage (from stdin or file)
 echo '{"id":"x:123", ...}' | sumi store
+sumi store --input artifact.json
 
 # Run LLM analysis on a markdown file
 sumi analyze ~/.sumi/docs/x/bookmarks/123/raw.md
@@ -54,11 +61,22 @@ sumi ingest x bookmarks --limit 20
 # Ingest with link crawling and LLM analysis
 sumi ingest x bookmarks --limit 10 --depth 1 --analyze
 
+# Ingest and delete bookmarks from source after storing
+sumi ingest x bookmarks --limit 10 --delete
+
 # Dry run
 sumi ingest x bookmarks --limit 5 --dry-run
 
 # Control concurrency and retries
 sumi ingest x bookmarks --concurrency 3 --retry 2
+```
+
+### Delete
+
+```bash
+# Delete bookmarks from X (max 50 per run)
+sumi delete x bookmarks --limit 10
+sumi delete x bookmarks --since 7d
 ```
 
 ### Export
@@ -85,7 +103,6 @@ sumi list
 sumi show x/bookmarks/2035517012647272689
 sumi show x/bookmarks/2035517012647272689 --meta
 sumi show x/bookmarks/2035517012647272689 --analysis
-sumi show x/bookmarks/2035517012647272689 --refs
 
 # List/inspect runs
 sumi runs
@@ -98,7 +115,9 @@ Three layers:
 
 1. **Core functions** -- pure, composable, take explicit args, return data
 2. **Orchestration** -- chains core functions with threading (`ingestBookmarks`)
-3. **CLI** -- loads credentials, calls functions, formats output
+3. **CLI** -- Ink-based interactive UI in TTY mode, plain text when piped
+
+All commands emit typed events through a central event bus, enabling both the interactive terminal UI and plain-text fallback.
 
 ### Storage
 
@@ -141,4 +160,5 @@ Custom prompts: `sumi analyze raw.md --prompt-file my-prompt.md`
 npm run dev -- ingest x bookmarks --limit 3
 npm run build
 npm run format
+npm test
 ```
