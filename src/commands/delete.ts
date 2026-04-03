@@ -11,7 +11,7 @@ export async function deleteXBookmarks(options: {
 }): Promise<void> {
   const creds = loadCredentials();
   if (!creds || isTokenExpired(creds)) {
-    throw new Error("Not logged in or token expired. Run `sumi login`.");
+    throw new Error("Not logged in or token expired. Run `summi login`.");
   }
 
   const limit = Math.min(options.limit ?? MAX_DELETE, MAX_DELETE);
@@ -26,7 +26,11 @@ export async function deleteXBookmarks(options: {
     return;
   }
 
-  bus.emit("delete:start", { source: "x", resource: "bookmarks", count: docs.length });
+  bus.emit("delete:start", {
+    source: "x",
+    resource: "bookmarks",
+    count: docs.length,
+  });
 
   let deleted = 0;
   let failed = 0;

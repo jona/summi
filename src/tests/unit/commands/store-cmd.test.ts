@@ -18,7 +18,7 @@ import { bus } from "../../../events.js";
 const mockedWriteDoc = vi.mocked(writeDocument);
 const mockedEmit = vi.mocked(bus.emit);
 
-const tempDir = join(tmpdir(), `sumi-store-cmd-test-${Date.now()}`);
+const tempDir = join(tmpdir(), `summi-store-cmd-test-${Date.now()}`);
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -51,7 +51,9 @@ describe("storeDocument", () => {
 
     await storeDocument({ input: filePath });
 
-    expect(mockedWriteDoc).toHaveBeenCalledWith(expect.objectContaining({ id: "x:123" }));
+    expect(mockedWriteDoc).toHaveBeenCalledWith(
+      expect.objectContaining({ id: "x:123" })
+    );
     expect(mockedEmit).toHaveBeenCalledWith("output:message", {
       text: "/docs/x/bookmarks/123",
       style: "success",

@@ -34,7 +34,7 @@ export async function ingest(
 
   const creds = loadCredentials();
   if (!creds || isTokenExpired(creds)) {
-    throw new Error("Not logged in or token expired. Run `sumi login`.");
+    throw new Error("Not logged in or token expired. Run `summi login`.");
   }
 
   const depth = options.depth ?? 0;
@@ -80,7 +80,8 @@ export async function ingest(
           ? (content: string) => analyzeContent(content)
           : undefined,
         deleteFn: shouldDelete
-          ? (tweetId: string) => deleteBookmark(creds.user_id, tweetId, creds.access_token)
+          ? (tweetId: string) =>
+              deleteBookmark(creds.user_id, tweetId, creds.access_token)
           : undefined,
       });
 

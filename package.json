@@ -1,5 +1,5 @@
 {
-  "name": "sumi",
+  "name": "summi",
   "version": "0.1.0",
   "description": "Summarize your digital life",
   "license": "ISC",
@@ -7,7 +7,7 @@
   "type": "module",
   "main": "dist/entrypoints/cli/index.js",
   "bin": {
-    "sumi": "dist/entrypoints/cli/index.js"
+    "summi": "dist/entrypoints/cli/index.js"
   },
   "scripts": {
     "build": "tsc",

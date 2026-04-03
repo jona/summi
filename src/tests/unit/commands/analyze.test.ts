@@ -35,7 +35,10 @@ import { bus } from "../../../events.js";
 const mockedAnalyze = vi.mocked(analyzeContent);
 const mockedEmit = vi.mocked(bus.emit);
 
-const tempDir = join(tmpdir(), `sumi-analyze-test-${Date.now()}-${Math.random().toString(36).slice(2)}`);
+const tempDir = join(
+  tmpdir(),
+  `summi-analyze-test-${Date.now()}-${Math.random().toString(36).slice(2)}`
+);
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -48,7 +51,9 @@ afterEach(() => {
 
 describe("analyze", () => {
   it("throws when file does not exist", async () => {
-    await expect(analyze("/nonexistent/file.md", {})).rejects.toThrow("File not found");
+    await expect(analyze("/nonexistent/file.md", {})).rejects.toThrow(
+      "File not found"
+    );
   });
 
   it("throws when file is empty", async () => {
@@ -74,7 +79,9 @@ describe("analyze", () => {
     const outputPath = join(tempDir, "notes.analysis.md");
     expect(readFileSync(outputPath, "utf-8")).toBe("## Analysis\nGood stuff.");
 
-    expect(mockedEmit).toHaveBeenCalledWith("analyze:start", { filepath: filePath });
+    expect(mockedEmit).toHaveBeenCalledWith("analyze:start", {
+      filepath: filePath,
+    });
     expect(mockedEmit).toHaveBeenCalledWith("analyze:complete", { outputPath });
   });
 

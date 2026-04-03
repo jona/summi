@@ -31,7 +31,7 @@ function sanitizeTitle(title: string): string {
 export class ObsidianExporter implements Exporter {
   readonly name = "obsidian";
   private vaultPath = "";
-  private tagPrefix = "sumi/";
+  private tagPrefix = "summi/";
   private routesConfig: RoutesConfig = { rules: [], default_path: "" };
   private exportedByPath = new Map<string, string[]>();
   private skipped: string[] = [];
@@ -40,7 +40,7 @@ export class ObsidianExporter implements Exporter {
     this.vaultPath = config.vault as string;
     if (!this.vaultPath)
       throw new Error("--vault is required for Obsidian export");
-    this.tagPrefix = (config.tagPrefix as string) ?? "sumi/";
+    this.tagPrefix = (config.tagPrefix as string) ?? "summi/";
     this.routesConfig = loadRoutes();
   }
 
@@ -51,7 +51,11 @@ export class ObsidianExporter implements Exporter {
     const keywords = readKeywords(docPath);
     const classification = readClassification(docPath);
 
-    const resolvedPath = matchRoute(keywords, this.routesConfig, classification);
+    const resolvedPath = matchRoute(
+      keywords,
+      this.routesConfig,
+      classification
+    );
 
     if (!resolvedPath) {
       this.skipped.push(doc.title);
@@ -85,14 +89,16 @@ export class ObsidianExporter implements Exporter {
       frontmatter += `resource_type: "${classification.resourceType}"\n`;
     if (classification.sentiment)
       frontmatter += `sentiment: "${classification.sentiment}"\n`;
-    if (classification.depth) frontmatter += `depth: "${classification.depth}"\n`;
+    if (classification.depth)
+      frontmatter += `depth: "${classification.depth}"\n`;
     if (classification.audienceLevel)
       frontmatter += `audience_level: "${classification.audienceLevel}"\n`;
     if (classification.temporalRelevance)
       frontmatter += `temporal_relevance: "${classification.temporalRelevance}"\n`;
     if (classification.actionability)
       frontmatter += `actionability: "${classification.actionability}"\n`;
-    if (classification.domain) frontmatter += `domain: "${classification.domain}"\n`;
+    if (classification.domain)
+      frontmatter += `domain: "${classification.domain}"\n`;
     frontmatter += "---\n\n";
 
     // raw.md — frontmatter + content
@@ -100,7 +106,11 @@ export class ObsidianExporter implements Exporter {
 
     // analysis.md
     if (analysis) {
-      writeFileSync(join(docDir, "analysis.md"), frontmatter + analysis, "utf-8");
+      writeFileSync(
+        join(docDir, "analysis.md"),
+        frontmatter + analysis,
+        "utf-8"
+      );
     }
 
     // References
@@ -120,7 +130,7 @@ export class ObsidianExporter implements Exporter {
   async finalize(): Promise<ExportFinalizeResult | void> {
     // Write MOC per path
     for (const [routePath, titles] of this.exportedByPath) {
-      let moc = "# Sumi Index\n\n";
+      let moc = "# Summi Index\n\n";
       for (const title of titles) {
         const folderName = sanitizeTitle(title);
         moc += `- [[${folderName}/analysis|${title}]]\n`;

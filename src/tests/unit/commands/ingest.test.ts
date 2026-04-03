@@ -16,7 +16,9 @@ vi.mock("../../../sources/x/x-api.js", () => ({
 
 vi.mock("../../../threads/pool.js", () => {
   class MockThreadPool {
-    submit(fn: () => Promise<unknown>) { return fn(); }
+    submit(fn: () => Promise<unknown>) {
+      return fn();
+    }
     async drain() {}
   }
   return { ThreadPool: MockThreadPool };
@@ -52,14 +54,18 @@ vi.mock("../../../events.js", () => ({
 }));
 
 vi.mock("../../../env.js", () => ({
-  DOCS_DIR: "/tmp/sumi-docs",
+  DOCS_DIR: "/tmp/summi-docs",
 }));
 
 import { ingest } from "../../../commands/ingest.js";
 import { loadCredentials } from "../../../auth/credentials.js";
 import { fetchBookmarks } from "../../../sources/x/fetch-bookmarks.js";
 import { processWorkItem } from "../../../threads/thread.js";
-import { createRun, addThreadResult, finalizeRun } from "../../../threads/run.js";
+import {
+  createRun,
+  addThreadResult,
+  finalizeRun,
+} from "../../../threads/run.js";
 import { bus } from "../../../events.js";
 
 const mockedLoadCreds = vi.mocked(loadCredentials);
@@ -112,11 +118,15 @@ beforeEach(() => {
 
 describe("ingest", () => {
   it("throws for unknown source", async () => {
-    await expect(ingest("github", "stars", {})).rejects.toThrow("Unknown source: github");
+    await expect(ingest("github", "stars", {})).rejects.toThrow(
+      "Unknown source: github"
+    );
   });
 
   it("throws for unknown resource", async () => {
-    await expect(ingest("x", "likes", {})).rejects.toThrow("Unknown resource: likes");
+    await expect(ingest("x", "likes", {})).rejects.toThrow(
+      "Unknown resource: likes"
+    );
   });
 
   it("throws when not logged in", async () => {
@@ -169,13 +179,17 @@ describe("ingest", () => {
 
     await ingest("x", "bookmarks", {});
 
-    const progressCall = mockedEmit.mock.calls.find(([e]) => e === "ingest:progress");
+    const progressCall = mockedEmit.mock.calls.find(
+      ([e]) => e === "ingest:progress"
+    );
     expect(progressCall).toBeDefined();
     expect(progressCall![1]).toEqual(
       expect.objectContaining({ completed: 1, total: 1 })
     );
 
-    const completeCall = mockedEmit.mock.calls.find(([e]) => e === "ingest:complete");
+    const completeCall = mockedEmit.mock.calls.find(
+      ([e]) => e === "ingest:complete"
+    );
     expect(completeCall).toBeDefined();
   });
 

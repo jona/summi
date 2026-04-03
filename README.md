@@ -1,4 +1,4 @@
-# sumi
+# summi
 
 Retrieve, analyze, and store your digital life. Ingests content from data sources, follows links, analyzes via LLM, and exports to knowledge bases.
 
@@ -13,17 +13,17 @@ Requires Node.js 22+.
 ## Setup
 
 ```bash
-# Initialize config at ~/.sumi/config.json
-sumi init
+# Initialize config at ~/.summi/config.json
+summi init
 
 # Set your X Developer App client ID
 export X_APP_CLIENT_ID=your_client_id
 
 # Login via OAuth 2.0
-sumi login
+summi login
 
 # Clear credentials
-sumi logout
+summi logout
 ```
 
 ## Commands
@@ -34,20 +34,20 @@ Small, focused commands that return structured data. An agent can compose these.
 
 ```bash
 # Fetch a single post
-sumi get x post https://x.com/dharmesh/status/2029611903547252849
+summi get x post https://x.com/dharmesh/status/2029611903547252849
 
 # Fetch your bookmarks
-sumi get x bookmarks --limit 10 --since 3d
+summi get x bookmarks --limit 10 --since 3d
 
 # Extract content from a URL (requires agent-browser)
-sumi crawl https://example.com/article
+summi crawl https://example.com/article
 
 # Write a document to storage (from stdin or file)
-echo '{"id":"x:123", ...}' | sumi store
-sumi store --input artifact.json
+echo '{"id":"x:123", ...}' | summi store
+summi store --input artifact.json
 
 # Run LLM analysis on a markdown file
-sumi analyze ~/.sumi/docs/x/bookmarks/123/raw.md
+summi analyze ~/.summi/docs/x/bookmarks/123/raw.md
 ```
 
 ### Orchestrators
@@ -56,57 +56,57 @@ Chain primitives into workflows with threaded execution.
 
 ```bash
 # Ingest bookmarks (fetch -> store, threaded)
-sumi ingest x bookmarks --limit 20
+summi ingest x bookmarks --limit 20
 
 # Ingest with link crawling and LLM analysis
-sumi ingest x bookmarks --limit 10 --depth 1 --analyze
+summi ingest x bookmarks --limit 10 --depth 1 --analyze
 
 # Ingest and delete bookmarks from source after storing
-sumi ingest x bookmarks --limit 10 --delete
+summi ingest x bookmarks --limit 10 --delete
 
 # Dry run
-sumi ingest x bookmarks --limit 5 --dry-run
+summi ingest x bookmarks --limit 5 --dry-run
 
 # Control concurrency and retries
-sumi ingest x bookmarks --concurrency 3 --retry 2
+summi ingest x bookmarks --concurrency 3 --retry 2
 ```
 
 ### Delete
 
 ```bash
 # Delete bookmarks from X (max 50 per run)
-sumi delete x bookmarks --limit 10
-sumi delete x bookmarks --since 7d
+summi delete x bookmarks --limit 10
+summi delete x bookmarks --since 7d
 ```
 
 ### Export
 
 ```bash
 # JSON dump
-sumi export json
-sumi export json --output docs.json
+summi export json
+summi export json --output docs.json
 
 # Obsidian vault with wikilinks
-sumi export obsidian --vault ~/notes
+summi export obsidian --vault ~/notes
 
 # Notion (stub - not yet implemented)
-sumi export notion --token ntn_xxx --database db_xxx
+summi export notion --token ntn_xxx --database db_xxx
 ```
 
 ### Utilities
 
 ```bash
 # List all documents
-sumi list
+summi list
 
 # Show a document
-sumi show x/bookmarks/2035517012647272689
-sumi show x/bookmarks/2035517012647272689 --meta
-sumi show x/bookmarks/2035517012647272689 --analysis
+summi show x/bookmarks/2035517012647272689
+summi show x/bookmarks/2035517012647272689 --meta
+summi show x/bookmarks/2035517012647272689 --analysis
 
 # List/inspect runs
-sumi runs
-sumi runs run_1711468800_abc12
+summi runs
+summi runs run_1711468800_abc12
 ```
 
 ## Architecture
@@ -121,10 +121,10 @@ All commands emit typed events through a central event bus, enabling both the in
 
 ### Storage
 
-Documents stored at `~/.sumi/docs/{source}/{resource}/{id}/`:
+Documents stored at `~/.summi/docs/{source}/{resource}/{id}/`:
 
 ```
-~/.sumi/docs/x/bookmarks/2035517012647272689/
+~/.summi/docs/x/bookmarks/2035517012647272689/
   raw.md          # original content
   meta.json       # metadata (author, dates, metrics, tags, links)
   analysis.md     # LLM analysis (optional)
@@ -134,7 +134,7 @@ Documents stored at `~/.sumi/docs/{source}/{resource}/{id}/`:
 
 ### LLM Analysis
 
-Supports Anthropic and OpenAI. Configure via env vars or `~/.sumi/config.json`:
+Supports Anthropic and OpenAI. Configure via env vars or `~/.summi/config.json`:
 
 ```bash
 export ANTHROPIC_API_KEY=sk-ant-...
@@ -143,7 +143,7 @@ export OPENAI_API_KEY=sk-...
 ```
 
 ```json
-// ~/.sumi/config.json
+// ~/.summi/config.json
 {
   "analyze": {
     "provider": "anthropic",
@@ -152,7 +152,7 @@ export OPENAI_API_KEY=sk-...
 }
 ```
 
-Custom prompts: `sumi analyze raw.md --prompt-file my-prompt.md`
+Custom prompts: `summi analyze raw.md --prompt-file my-prompt.md`
 
 ## Development
 

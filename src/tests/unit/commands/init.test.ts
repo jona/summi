@@ -1,19 +1,25 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { existsSync, readFileSync, rmSync, mkdirSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  readFileSync,
+  rmSync,
+  mkdirSync,
+  writeFileSync,
+} from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 
 vi.mock("../../../env.js", () => {
   const path = require("node:path");
   const os = require("node:os");
-  const dir = path.join(os.tmpdir(), "sumi-init-test-fixture");
+  const dir = path.join(os.tmpdir(), "summi-init-test-fixture");
   return {
     DOT_FILE_DIR: dir,
     CONFIG_PATH: path.join(dir, "config.json"),
   };
 });
 
-const tempDir = join(tmpdir(), "sumi-init-test-fixture");
+const tempDir = join(tmpdir(), "summi-init-test-fixture");
 const configPath = join(tempDir, "config.json");
 
 vi.mock("../../../events.js", () => ({

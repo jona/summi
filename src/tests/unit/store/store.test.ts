@@ -35,7 +35,10 @@ function makeArtifact(overrides: Partial<Artifact> = {}): Artifact {
 }
 
 function tmpBase(): string {
-  return join(tmpdir(), `sumi-store-test-${Date.now()}-${Math.random().toString(36).slice(2)}`);
+  return join(
+    tmpdir(),
+    `summi-store-test-${Date.now()}-${Math.random().toString(36).slice(2)}`
+  );
 }
 
 describe("writeDocument + readDocument", () => {
@@ -232,7 +235,10 @@ describe("readRefs", () => {
 
     const refs = readRefs(docPath);
     expect(refs).toHaveLength(2);
-    expect(refs.map((r) => r.filename).sort()).toEqual(["article.md", "readme.md"]);
+    expect(refs.map((r) => r.filename).sort()).toEqual([
+      "article.md",
+      "readme.md",
+    ]);
   });
 
   it("ignores non-.md files in refs/", () => {

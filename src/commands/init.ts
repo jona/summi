@@ -23,7 +23,7 @@ const DEFAULT_CONFIG = {
   },
   export: {
     obsidian: {
-      folder: "sumi",
+      folder: "summi",
       routes: {
         rules: [],
         default_path: "",
@@ -46,5 +46,8 @@ export async function init(): Promise<void> {
     JSON.stringify(DEFAULT_CONFIG, null, 2) + "\n",
     "utf-8"
   );
-  bus.emit("output:message", { text: `Created ${CONFIG_PATH}`, style: "success" });
+  bus.emit("output:message", {
+    text: `Created ${CONFIG_PATH}`,
+    style: "success",
+  });
 }

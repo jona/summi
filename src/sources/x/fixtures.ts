@@ -1,6 +1,6 @@
 /**
  * Test fixture generators based on real X API response shapes
- * from scripts/test-bookmarks-result.json and ~/.sumi/docs/
+ * from scripts/test-bookmarks-result.json and ~/.summi/docs/
  */
 import type { XTweet, XUser, XApiResponse } from "./x-api.js";
 
@@ -10,56 +10,64 @@ const sampleAuthors: XUser[] = [
     username: "elliott__potter",
     name: "Elliott Potter",
     description: "Cofounder, CEO of @thelinqapp",
-    profile_image_url: "https://pbs.twimg.com/profile_images/example1_normal.jpg",
+    profile_image_url:
+      "https://pbs.twimg.com/profile_images/example1_normal.jpg",
   },
   {
     id: "1136175005060878337",
     username: "DhravyaShah",
     name: "Dhravya Shah",
     description: "founder @supermemory",
-    profile_image_url: "https://pbs.twimg.com/profile_images/example2_normal.jpg",
+    profile_image_url:
+      "https://pbs.twimg.com/profile_images/example2_normal.jpg",
   },
   {
     id: "1917674440571195392",
     username: "arlanr",
     name: "Arlan",
     description: "ceo @nozomioai",
-    profile_image_url: "https://pbs.twimg.com/profile_images/example3_normal.jpg",
+    profile_image_url:
+      "https://pbs.twimg.com/profile_images/example3_normal.jpg",
   },
   {
     id: "11768582",
     username: "garrytan",
     name: "Garry Tan",
     description: "President & CEO @ycombinator",
-    profile_image_url: "https://pbs.twimg.com/profile_images/example4_normal.jpg",
+    profile_image_url:
+      "https://pbs.twimg.com/profile_images/example4_normal.jpg",
   },
   {
     id: "706910608663453698",
     username: "alexellisuk",
     name: "Alex Ellis",
     description: "Founder @openfaas",
-    profile_image_url: "https://pbs.twimg.com/profile_images/example5_normal.jpg",
+    profile_image_url:
+      "https://pbs.twimg.com/profile_images/example5_normal.jpg",
   },
   {
     id: "86964246",
     username: "5harath",
     name: "Sharath",
     description: "Engineer",
-    profile_image_url: "https://pbs.twimg.com/profile_images/example6_normal.jpg",
+    profile_image_url:
+      "https://pbs.twimg.com/profile_images/example6_normal.jpg",
   },
   {
     id: "1507488634458439685",
     username: "trychroma",
     name: "Chroma",
     description: "AI-native open-source embedding database",
-    profile_image_url: "https://pbs.twimg.com/profile_images/example7_normal.jpg",
+    profile_image_url:
+      "https://pbs.twimg.com/profile_images/example7_normal.jpg",
   },
   {
     id: "867038672",
     username: "CharmaineWang",
     name: "Charmaine Wang",
     description: "Designer",
-    profile_image_url: "https://pbs.twimg.com/profile_images/example8_normal.jpg",
+    profile_image_url:
+      "https://pbs.twimg.com/profile_images/example8_normal.jpg",
   },
 ];
 
@@ -82,9 +90,7 @@ export function makeTweet(index: number): XTweet {
   const id = String(baseId + BigInt(index));
   const author = sampleAuthors[index % sampleAuthors.length];
   const text = sampleTexts[index % sampleTexts.length];
-  const createdAt = new Date(
-    Date.now() - index * 3600000
-  ).toISOString();
+  const createdAt = new Date(Date.now() - index * 3600000).toISOString();
 
   return {
     id,
@@ -161,7 +167,7 @@ export function makePaginatedResponses(
   return pages;
 }
 
-/** Generate a meta.json object matching the shape in ~/.sumi/docs/ */
+/** Generate a meta.json object matching the shape in ~/.summi/docs/ */
 export function makeDocMeta(index: number) {
   const tweet = makeTweet(index);
   const author = sampleAuthors[index % sampleAuthors.length];
@@ -176,7 +182,8 @@ export function makeDocMeta(index: number) {
     capturedAt: new Date().toISOString(),
     tags: ["x", "bookmarks"],
     keywords: ["test", "fixture"],
-    outboundLinks: tweet.entities?.urls?.map((u) => u.expanded_url ?? u.url) ?? [],
+    outboundLinks:
+      tweet.entities?.urls?.map((u) => u.expanded_url ?? u.url) ?? [],
     references: [],
     metadata: {
       tweetId: tweet.id,

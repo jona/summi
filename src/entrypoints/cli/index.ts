@@ -25,7 +25,7 @@ import { deleteXBookmarks } from "../../commands/delete.js";
 const program = new Command();
 
 program
-  .name("sumi")
+  .name("summi")
   .description("Knowledge extraction CLI — ingest, analyze, and export content")
   .version(VERSION);
 
@@ -33,7 +33,7 @@ program
 
 program
   .command("init")
-  .description("Create ~/.sumi/config.json with default settings")
+  .description("Create ~/.summi/config.json with default settings")
   .action(wrap(init));
 
 // --- Auth ---
@@ -68,7 +68,7 @@ getX
 
 program
   .command("store")
-  .description("Write an Artifact (JSON from stdin) to ~/.sumi/docs/")
+  .description("Write an Artifact (JSON from stdin) to ~/.summi/docs/")
   .option("--input <file>", "Read from file instead of stdin")
   .action(wrap((opts) => storeDocument(opts)));
 
@@ -90,7 +90,7 @@ program
   .command("export <exporter>")
   .description("Export documents to a knowledge base (json, obsidian, notion)")
   .option("--vault <path>", "Obsidian vault path")
-  .option("--folder <name>", "Subfolder in vault (default: sumi)")
+  .option("--folder <name>", "Subfolder in vault (default: summi)")
   .option("--token <token>", "Notion integration token")
   .option("--database <id>", "Notion database ID")
   .option("--output <file>", "Output file (json exporter)")
@@ -100,7 +100,7 @@ program
 
 program
   .command("ingest <source> <resource>")
-  .description("Ingest content from a source (e.g. sumi ingest x bookmarks)")
+  .description("Ingest content from a source (e.g. summi ingest x bookmarks)")
   .option("--limit <n>", "Max items to fetch", parseInt)
   .option("--since <duration>", "Only items after duration (e.g. 3d)")
   .option(
@@ -145,12 +145,12 @@ delX
 
 program
   .command("list")
-  .description("List all documents in ~/.sumi/docs/")
+  .description("List all documents in ~/.summi/docs/")
   .action(wrap(list));
 
 program
   .command("show <path>")
-  .description("Print a document (e.g. sumi show x/bookmarks/123)")
+  .description("Print a document (e.g. summi show x/bookmarks/123)")
   .option("--meta", "Print meta.json")
   .option("--analysis", "Print analysis.md")
   .option("--refs", "Print refs/")
@@ -169,38 +169,59 @@ function mountPlain(): () => void {
   const handlers = {
     "output:json": (p: { data: unknown }) =>
       process.stdout.write(JSON.stringify(p.data, null, 2) + "\n"),
-    "output:text": (p: { text: string }) =>
-      process.stdout.write(p.text + "\n"),
-    "output:table": (p: { headers: string[]; rows: string[][]; footer?: string }) => {
+    "output:text": (p: { text: string }) => process.stdout.write(p.text + "\n"),
+    "output:table": (p: {
+      headers: string[];
+      rows: string[][];
+      footer?: string;
+    }) => {
       for (const line of formatTable(p)) {
         process.stdout.write(line + "\n");
       }
     },
     "output:message": (p: { text: string }) =>
       process.stdout.write(p.text + "\n"),
-    error: (p: { message: string }) =>
-      process.stderr.write(p.message + "\n"),
+    error: (p: { message: string }) => process.stderr.write(p.message + "\n"),
     "ingest:fetching": (p: { source: string; resource: string }) =>
       process.stderr.write(`Fetching ${p.source} ${p.resource}...\n`),
     "ingest:fetched": (p: { count: number }) =>
       process.stderr.write(`Fetched ${p.count} bookmark(s)\n`),
     "ingest:complete": (p: { run: Run; dryRun: boolean }) => {
-      const parts = [`${p.run.summary.done} succeeded`, `${p.run.summary.failed} failed`];
-      if (p.run.summary.skipped > 0) parts.push(`${p.run.summary.skipped} skipped`);
+      const parts = [
+        `${p.run.summary.done} succeeded`,
+        `${p.run.summary.failed} failed`,
+      ];
+      if (p.run.summary.skipped > 0)
+        parts.push(`${p.run.summary.skipped} skipped`);
       process.stderr.write(`Done: ${parts.join(", ")}\n`);
-      if (p.dryRun)
-        process.stderr.write("(dry run — no documents written)\n");
+      if (p.dryRun) process.stderr.write("(dry run — no documents written)\n");
       process.stderr.write(`Run: ${p.run.runId}\n`);
     },
     "delete:start": (p: { source: string; resource: string; count: number }) =>
-      process.stderr.write(`Deleting ${p.count} ${p.resource} from ${p.source}...\n`),
-    "delete:progress": (p: { deleted: number; failed: number; total: number; title: string }) =>
+      process.stderr.write(
+        `Deleting ${p.count} ${p.resource} from ${p.source}...\n`
+      ),
+    "delete:progress": (p: {
+      deleted: number;
+      failed: number;
+      total: number;
+      title: string;
+    }) =>
       process.stderr.write(
         `  ${p.title}: ${p.deleted + p.failed}/${p.total} (${p.failed} failed)\n`
       ),
-    "delete:complete": (p: { deleted: number; failed: number; total: number }) =>
+    "delete:complete": (p: {
+      deleted: number;
+      failed: number;
+      total: number;
+    }) =>
       process.stderr.write(`Done: ${p.deleted} deleted, ${p.failed} failed\n`),
-    "thread:status": (p: { threadId: string; title: string; step: string; detail?: string }) =>
+    "thread:status": (p: {
+      threadId: string;
+      title: string;
+      step: string;
+      detail?: string;
+    }) =>
       process.stderr.write(
         `  [${p.threadId}] ${p.title}: ${p.step}${p.detail ? ` ${p.detail}` : ""}\n`
       ),

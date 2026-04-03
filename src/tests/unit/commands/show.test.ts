@@ -8,11 +8,11 @@ vi.mock("../../../env.js", () => {
   const path = require("node:path");
   const os = require("node:os");
   return {
-    DOCS_DIR: path.join(os.tmpdir(), "sumi-show-test-fixture"),
+    DOCS_DIR: path.join(os.tmpdir(), "summi-show-test-fixture"),
   };
 });
 
-const tempBase = join(tmpdir(), "sumi-show-test-fixture");
+const tempBase = join(tmpdir(), "summi-show-test-fixture");
 
 vi.mock("../../../events.js", () => ({
   bus: { emit: vi.fn() },
@@ -48,7 +48,9 @@ function setupDoc(docId: string, files: Record<string, string>) {
 
 describe("show", () => {
   it("throws when document path does not exist", async () => {
-    await expect(show("x/bookmarks/999", {})).rejects.toThrow("Document not found");
+    await expect(show("x/bookmarks/999", {})).rejects.toThrow(
+      "Document not found"
+    );
   });
 
   it("shows raw.md by default", async () => {
@@ -56,13 +58,17 @@ describe("show", () => {
 
     await show("x/bookmarks/100", {});
 
-    expect(mockedEmit).toHaveBeenCalledWith("output:text", { text: "Hello world" });
+    expect(mockedEmit).toHaveBeenCalledWith("output:text", {
+      text: "Hello world",
+    });
   });
 
   it("throws when raw.md is missing", async () => {
     setupDoc("101", { "meta.json": "{}" });
 
-    await expect(show("x/bookmarks/101", {})).rejects.toThrow("No raw.md found");
+    await expect(show("x/bookmarks/101", {})).rejects.toThrow(
+      "No raw.md found"
+    );
   });
 
   it("shows meta.json with --meta", async () => {
@@ -77,7 +83,9 @@ describe("show", () => {
   it("throws when meta.json is missing with --meta", async () => {
     setupDoc("103", { "raw.md": "content" });
 
-    await expect(show("x/bookmarks/103", { meta: true })).rejects.toThrow("No meta.json found");
+    await expect(show("x/bookmarks/103", { meta: true })).rejects.toThrow(
+      "No meta.json found"
+    );
   });
 
   it("shows analysis.md with --analysis", async () => {
