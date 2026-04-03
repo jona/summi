@@ -22,6 +22,8 @@ export async function login(): Promise<void> {
     return;
   }
 
+  bus.emit("auth:start", {});
+
   const clientId = getClientId();
   const { redirectUri, scopes } = loadAuthConfig();
   const codeVerifier = generateCodeVerifier();

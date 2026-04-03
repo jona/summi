@@ -8,10 +8,11 @@ type Step = {
   status: "pending" | "active" | "done";
 };
 
-export function LoginView() {
-  const [steps, setSteps] = useState<Step[]>([]);
+export function LoginView({ url }: { url?: string }) {
+  const [steps, setSteps] = useState<Step[]>([
+    { label: "Authenticating", status: "active" },
+  ]);
   const [alreadyLoggedIn, setAlreadyLoggedIn] = useState<string | null>(null);
-  const [authUrl, setAuthUrl] = useState<string | null>(null);
   const [result, setResult] = useState<{
     username: string;
     expiresInMinutes: number;
@@ -21,14 +22,9 @@ export function LoginView() {
     const onAlreadyLoggedIn = (p: { username: string }) =>
       setAlreadyLoggedIn(p.username);
 
-    const onBrowserOpening = (p: { url: string }) => {
-      setAuthUrl(p.url);
-      setSteps([{ label: "Opening browser", status: "done" }]);
-    };
-
     const onWaiting = () =>
-      setSteps((prev) => [
-        ...prev.map((s) => ({ ...s, status: "done" as const })),
+      setSteps([
+        { label: "Opening browser", status: "done" },
         { label: "Waiting for authorization", status: "active" },
       ]);
 
@@ -56,7 +52,6 @@ export function LoginView() {
     };
 
     bus.on("auth:already-logged-in", onAlreadyLoggedIn);
-    bus.on("auth:browser-opening", onBrowserOpening);
     bus.on("auth:waiting", onWaiting);
     bus.on("auth:code-received", onCodeReceived);
     bus.on("auth:exchanging", onExchanging);
@@ -64,7 +59,6 @@ export function LoginView() {
 
     return () => {
       bus.off("auth:already-logged-in", onAlreadyLoggedIn);
-      bus.off("auth:browser-opening", onBrowserOpening);
       bus.off("auth:waiting", onWaiting);
       bus.off("auth:code-received", onCodeReceived);
       bus.off("auth:exchanging", onExchanging);
@@ -78,8 +72,8 @@ export function LoginView() {
 
   return (
     <Box flexDirection="column">
-      {authUrl && (
-        <Text dimColor>If browser doesn't open, visit: {authUrl}</Text>
+      {url && (
+        <Text dimColor>If browser doesn't open, visit: {url}</Text>
       )}
       {steps.map((step, i) => (
         <Text key={i}>

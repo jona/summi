@@ -234,6 +234,19 @@ function mountPlain(): () => void {
       process.stderr.write(
         `  [${p.threadId}] ${p.title}: failed - ${p.error}\n`
       ),
+    "auth:start": () => process.stderr.write("Authenticating...\n"),
+    "auth:browser-opening": (p: { url: string }) =>
+      process.stderr.write(`Opening browser: ${p.url}\n`),
+    "auth:waiting": () =>
+      process.stderr.write("Waiting for authorization...\n"),
+    "auth:exchanging": () =>
+      process.stderr.write("Exchanging code for tokens...\n"),
+    "auth:success": (p: { username: string; expiresInMinutes: number }) =>
+      process.stderr.write(
+        `Logged in as @${p.username} (expires in ${p.expiresInMinutes} minutes)\n`
+      ),
+    "auth:already-logged-in": (p: { username: string }) =>
+      process.stderr.write(`Already logged in as @${p.username}\n`),
   } as const;
 
   for (const [event, handler] of Object.entries(handlers)) {

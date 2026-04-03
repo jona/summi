@@ -21,6 +21,7 @@ export type Events = {
   "thread:failed": { threadId: string; docId: string; title: string; error: string };
 
   // Auth (multi-step flow)
+  "auth:start": {};
   "auth:already-logged-in": { username: string };
   "auth:browser-opening": { url: string };
   "auth:waiting": {};

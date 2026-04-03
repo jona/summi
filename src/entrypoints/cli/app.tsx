@@ -10,7 +10,7 @@ import { formatTable } from "./format-table.js";
 type ViewState =
   | { type: "idle" }
   | { type: "ingest"; source: string; resource: string }
-  | { type: "login" }
+  | { type: "login"; url?: string }
   | { type: "delete"; source: string; resource: string }
   | { type: "export"; exporter: string; total: number; exported: number; skipped: number; done: boolean }
   | { type: "analyze"; filepath: string; outputPath?: string }
@@ -35,8 +35,12 @@ export function App({ run }: { run: () => Promise<void> }) {
       setView({ type: "delete", source: p.source, resource: p.resource });
 
     // Auth events → switch to login view
+    const onAuthStart = () => setView({ type: "login" });
     const onAuthAlreadyLoggedIn = () => setView({ type: "login" });
-    const onAuthBrowserOpening = () => setView({ type: "login" });
+    const onAuthBrowserOpening = (p: { url: string }) =>
+      setView((prev) =>
+        prev.type === "login" ? { ...prev, url: p.url } : { type: "login", url: p.url }
+      );
 
     // Auth simple events (logout, not-logged-in)
     const onAuthLogout = (p: { username: string }) =>
@@ -90,6 +94,7 @@ export function App({ run }: { run: () => Promise<void> }) {
 
     bus.on("delete:start", onDeleteStart);
     bus.on("ingest:fetching", onIngestFetching);
+    bus.on("auth:start", onAuthStart);
     bus.on("auth:already-logged-in", onAuthAlreadyLoggedIn);
     bus.on("auth:browser-opening", onAuthBrowserOpening);
     bus.on("auth:logout", onAuthLogout);
@@ -121,6 +126,7 @@ export function App({ run }: { run: () => Promise<void> }) {
     return () => {
       bus.off("delete:start", onDeleteStart);
       bus.off("ingest:fetching", onIngestFetching);
+      bus.off("auth:start", onAuthStart);
       bus.off("auth:already-logged-in", onAuthAlreadyLoggedIn);
       bus.off("auth:browser-opening", onAuthBrowserOpening);
       bus.off("auth:logout", onAuthLogout);
@@ -156,7 +162,7 @@ function ViewRenderer({ view }: { view: ViewState }) {
       return <IngestView source={view.source} resource={view.resource} />;
 
     case "login":
-      return <LoginView />;
+      return <LoginView url={view.url} />;
 
     case "delete":
       return <DeleteView source={view.source} resource={view.resource} />;
