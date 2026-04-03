@@ -13,11 +13,11 @@ Requires Node.js 22+.
 ## Setup
 
 ```bash
-# Initialize config at ~/.summi/config.json
+# Initialize config and credentials files
 summi init
 
-# Set your X Developer App client ID
-export X_APP_CLIENT_ID=your_client_id
+# Add your X Developer App client ID to ~/.summi/credentials.json
+# (or set X_APP_CLIENT_ID env var)
 
 # Login via OAuth 2.0
 summi login
@@ -134,16 +134,20 @@ Documents stored at `~/.summi/docs/{source}/{resource}/{id}/`:
 
 ### LLM Analysis
 
-Supports Anthropic and OpenAI. Configure via env vars or `~/.summi/config.json`:
+Supports Anthropic and OpenAI. Add your API key to `~/.summi/credentials.json` (created by `summi init`):
 
-```bash
-export ANTHROPIC_API_KEY=sk-ant-...
-# or
-export OPENAI_API_KEY=sk-...
+```jsonc
+// ~/.summi/credentials.json
+{
+  "ANTHROPIC_API_KEY": "sk-ant-...",
+  // or
+  "OPENAI_API_KEY": "sk-..."
+}
 ```
 
+Configure the provider and model in `~/.summi/config.json`:
+
 ```json
-// ~/.summi/config.json
 {
   "analyze": {
     "provider": "anthropic",
