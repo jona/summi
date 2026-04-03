@@ -23,7 +23,7 @@ const DEFAULT_CONFIG = {
   },
   export: {
     obsidian: {
-      folder: "summi",
+      folder: "nvelop",
       routes: {
         rules: [],
         default_path: "",
@@ -52,11 +52,10 @@ export async function init(): Promise<void> {
   });
 
   if (!existsSync(CREDENTIALS_PATH)) {
-    writeFileSync(
-      CREDENTIALS_PATH,
-      CREDENTIALS_TEMPLATE,
-      { encoding: "utf-8", mode: 0o600 }
-    );
+    writeFileSync(CREDENTIALS_PATH, CREDENTIALS_TEMPLATE, {
+      encoding: "utf-8",
+      mode: 0o600,
+    });
     bus.emit("output:message", {
       text: `Created ${CREDENTIALS_PATH}`,
       style: "success",

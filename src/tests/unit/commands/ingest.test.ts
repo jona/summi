@@ -54,7 +54,7 @@ vi.mock("../../../events.js", () => ({
 }));
 
 vi.mock("../../../env.js", () => ({
-  DOCS_DIR: "/tmp/summi-docs",
+  DOCS_DIR: "/tmp/nvelop-docs",
 }));
 
 import { ingest } from "../../../commands/ingest.js";

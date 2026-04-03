@@ -31,7 +31,7 @@ function sanitizeTitle(title: string): string {
 export class ObsidianExporter implements Exporter {
   readonly name = "obsidian";
   private vaultPath = "";
-  private tagPrefix = "summi/";
+  private tagPrefix = "nvelop/";
   private routesConfig: RoutesConfig = { rules: [], default_path: "" };
   private exportedByPath = new Map<string, string[]>();
   private skipped: string[] = [];
@@ -40,7 +40,7 @@ export class ObsidianExporter implements Exporter {
     this.vaultPath = config.vault as string;
     if (!this.vaultPath)
       throw new Error("--vault is required for Obsidian export");
-    this.tagPrefix = (config.tagPrefix as string) ?? "summi/";
+    this.tagPrefix = (config.tagPrefix as string) ?? "nvelop/";
     this.routesConfig = loadRoutes();
   }
 

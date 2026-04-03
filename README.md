@@ -1,4 +1,4 @@
-# summi
+# nvelop
 
 Retrieve, analyze, and store your digital life. Ingests content from data sources, follows links, analyzes via LLM, and exports to knowledge bases.
 
@@ -14,16 +14,16 @@ Requires Node.js 22+.
 
 ```bash
 # Initialize config and credentials files
-summi init
+nvelop init
 
-# Add your X Developer App client ID to ~/.summi/credentials.json
+# Add your X Developer App client ID to ~/.nvelop/credentials.json
 # (or set X_APP_CLIENT_ID env var)
 
 # Login via OAuth 2.0
-summi login
+nvelop login
 
 # Clear credentials
-summi logout
+nvelop logout
 ```
 
 ## Commands
@@ -34,20 +34,20 @@ Small, focused commands that return structured data. An agent can compose these.
 
 ```bash
 # Fetch a single post
-summi get x post https://x.com/dharmesh/status/2029611903547252849
+nvelop get x post https://x.com/dharmesh/status/2029611903547252849
 
 # Fetch your bookmarks
-summi get x bookmarks --limit 10 --since 3d
+nvelop get x bookmarks --limit 10 --since 3d
 
 # Extract content from a URL (requires agent-browser)
-summi crawl https://example.com/article
+nvelop crawl https://example.com/article
 
 # Write a document to storage (from stdin or file)
-echo '{"id":"x:123", ...}' | summi store
-summi store --input artifact.json
+echo '{"id":"x:123", ...}' | nvelop store
+nvelop store --input artifact.json
 
 # Run LLM analysis on a markdown file
-summi analyze ~/.summi/docs/x/bookmarks/123/raw.md
+nvelop analyze ~/.nvelop/docs/x/bookmarks/123/raw.md
 ```
 
 ### Orchestrators
@@ -56,57 +56,57 @@ Chain primitives into workflows with threaded execution.
 
 ```bash
 # Ingest bookmarks (fetch -> store, threaded)
-summi ingest x bookmarks --limit 20
+nvelop ingest x bookmarks --limit 20
 
 # Ingest with link crawling and LLM analysis
-summi ingest x bookmarks --limit 10 --depth 1 --analyze
+nvelop ingest x bookmarks --limit 10 --depth 1 --analyze
 
 # Ingest and delete bookmarks from source after storing
-summi ingest x bookmarks --limit 10 --delete
+nvelop ingest x bookmarks --limit 10 --delete
 
 # Dry run
-summi ingest x bookmarks --limit 5 --dry-run
+nvelop ingest x bookmarks --limit 5 --dry-run
 
 # Control concurrency and retries
-summi ingest x bookmarks --concurrency 3 --retry 2
+nvelop ingest x bookmarks --concurrency 3 --retry 2
 ```
 
 ### Delete
 
 ```bash
 # Delete bookmarks from X (max 50 per run)
-summi delete x bookmarks --limit 10
-summi delete x bookmarks --since 7d
+nvelop delete x bookmarks --limit 10
+nvelop delete x bookmarks --since 7d
 ```
 
 ### Export
 
 ```bash
 # JSON dump
-summi export json
-summi export json --output docs.json
+nvelop export json
+nvelop export json --output docs.json
 
 # Obsidian vault with wikilinks
-summi export obsidian --vault ~/notes
+nvelop export obsidian --vault ~/notes
 
 # Notion (stub - not yet implemented)
-summi export notion --token ntn_xxx --database db_xxx
+nvelop export notion --token ntn_xxx --database db_xxx
 ```
 
 ### Utilities
 
 ```bash
 # List all documents
-summi list
+nvelop list
 
 # Show a document
-summi show x/bookmarks/2035517012647272689
-summi show x/bookmarks/2035517012647272689 --meta
-summi show x/bookmarks/2035517012647272689 --analysis
+nvelop show x/bookmarks/2035517012647272689
+nvelop show x/bookmarks/2035517012647272689 --meta
+nvelop show x/bookmarks/2035517012647272689 --analysis
 
 # List/inspect runs
-summi runs
-summi runs run_1711468800_abc12
+nvelop runs
+nvelop runs run_1711468800_abc12
 ```
 
 ## Architecture
@@ -121,10 +121,10 @@ All commands emit typed events through a central event bus, enabling both the in
 
 ### Storage
 
-Documents stored at `~/.summi/docs/{source}/{resource}/{id}/`:
+Documents stored at `~/.nvelop/docs/{source}/{resource}/{id}/`:
 
 ```
-~/.summi/docs/x/bookmarks/2035517012647272689/
+~/.nvelop/docs/x/bookmarks/2035517012647272689/
   raw.md          # original content
   meta.json       # metadata (author, dates, metrics, tags, links)
   analysis.md     # LLM analysis (optional)
@@ -134,18 +134,18 @@ Documents stored at `~/.summi/docs/{source}/{resource}/{id}/`:
 
 ### LLM Analysis
 
-Supports Anthropic and OpenAI. Add your API key to `~/.summi/credentials.json` (created by `summi init`):
+Supports Anthropic and OpenAI. Add your API key to `~/.nvelop/credentials.json` (created by `nvelop init`):
 
 ```jsonc
-// ~/.summi/credentials.json
+// ~/.nvelop/credentials.json
 {
   "ANTHROPIC_API_KEY": "sk-ant-...",
   // or
-  "OPENAI_API_KEY": "sk-..."
+  "OPENAI_API_KEY": "sk-...",
 }
 ```
 
-Configure the provider and model in `~/.summi/config.json`:
+Configure the provider and model in `~/.nvelop/config.json`:
 
 ```json
 {
@@ -156,7 +156,7 @@ Configure the provider and model in `~/.summi/config.json`:
 }
 ```
 
-Custom prompts: `summi analyze raw.md --prompt-file my-prompt.md`
+Custom prompts: `nvelop analyze raw.md --prompt-file my-prompt.md`
 
 ## Development
 

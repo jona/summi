@@ -37,7 +37,7 @@ const mockedEmit = vi.mocked(bus.emit);
 
 const tempDir = join(
   tmpdir(),
-  `summi-analyze-test-${Date.now()}-${Math.random().toString(36).slice(2)}`
+  `nvelop-analyze-test-${Date.now()}-${Math.random().toString(36).slice(2)}`
 );
 
 beforeEach(() => {

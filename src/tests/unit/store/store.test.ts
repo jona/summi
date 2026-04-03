@@ -37,7 +37,7 @@ function makeArtifact(overrides: Partial<Artifact> = {}): Artifact {
 function tmpBase(): string {
   return join(
     tmpdir(),
-    `summi-store-test-${Date.now()}-${Math.random().toString(36).slice(2)}`
+    `nvelop-store-test-${Date.now()}-${Math.random().toString(36).slice(2)}`
   );
 }
 

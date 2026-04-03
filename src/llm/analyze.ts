@@ -44,7 +44,7 @@ function assertApiKey(providerName: string): void {
   if (!process.env[envVar]) {
     throw new Error(
       `Missing ${envVar}.\n` +
-        `Add it to ~/.summi/credentials.json or set the ${envVar} env var.`
+        `Add it to ~/.nvelop/credentials.json or set the ${envVar} env var.`
     );
   }
 }
@@ -54,7 +54,12 @@ export function extractKeywords(analysisText: string): string[] {
   if (!match) return [];
   return match[1]
     .split(",")
-    .map((k) => k.replace(/^[-*\s]+/, "").trim().toLowerCase())
+    .map((k) =>
+      k
+        .replace(/^[-*\s]+/, "")
+        .trim()
+        .toLowerCase()
+    )
     .filter(Boolean);
 }
 

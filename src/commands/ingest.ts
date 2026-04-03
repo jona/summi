@@ -34,7 +34,7 @@ export async function ingest(
 
   const creds = loadCredentials();
   if (!creds || isTokenExpired(creds)) {
-    throw new Error("Not logged in or token expired. Run `summi login`.");
+    throw new Error("Not logged in or token expired. Run `nvelop login`.");
   }
 
   const depth = options.depth ?? 0;

@@ -1,6 +1,6 @@
 /**
  * Test fixture generators based on real X API response shapes
- * from scripts/test-bookmarks-result.json and ~/.summi/docs/
+ * from scripts/test-bookmarks-result.json and ~/.nvelop/docs/
  */
 import type { XTweet, XUser, XApiResponse } from "./x-api.js";
 
@@ -167,7 +167,7 @@ export function makePaginatedResponses(
   return pages;
 }
 
-/** Generate a meta.json object matching the shape in ~/.summi/docs/ */
+/** Generate a meta.json object matching the shape in ~/.nvelop/docs/ */
 export function makeDocMeta(index: number) {
   const tweet = makeTweet(index);
   const author = sampleAuthors[index % sampleAuthors.length];

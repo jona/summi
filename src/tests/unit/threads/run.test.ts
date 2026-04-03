@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import type { Run, ThreadResult } from "../../../types.js";
 
 // Test the pure logic of run management without filesystem side effects.
-// createRun/saveRun/loadRun hit ~/.summi/runs/ — we test the state
+// createRun/saveRun/loadRun hit ~/.nvelop/runs/ — we test the state
 // management functions (addThreadResult, finalizeRun) in isolation.
 
 function makeRun(): Run {

@@ -18,7 +18,7 @@ import { bus } from "../../../events.js";
 const mockedWriteDoc = vi.mocked(writeDocument);
 const mockedEmit = vi.mocked(bus.emit);
 
-const tempDir = join(tmpdir(), `summi-store-cmd-test-${Date.now()}`);
+const tempDir = join(tmpdir(), `nvelop-store-cmd-test-${Date.now()}`);
 
 beforeEach(() => {
   vi.clearAllMocks();

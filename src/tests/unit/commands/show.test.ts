@@ -8,11 +8,11 @@ vi.mock("../../../env.js", () => {
   const path = require("node:path");
   const os = require("node:os");
   return {
-    DOCS_DIR: path.join(os.tmpdir(), "summi-show-test-fixture"),
+    DOCS_DIR: path.join(os.tmpdir(), "nvelop-show-test-fixture"),
   };
 });
 
-const tempBase = join(tmpdir(), "summi-show-test-fixture");
+const tempBase = join(tmpdir(), "nvelop-show-test-fixture");
 
 vi.mock("../../../events.js", () => ({
   bus: { emit: vi.fn() },

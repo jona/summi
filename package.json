@@ -1,13 +1,13 @@
 {
-  "name": "summi",
+  "name": "nvelop",
   "version": "0.1.0",
-  "description": "Summarize your digital life",
+  "description": "Envelop your digital life",
   "license": "ISC",
   "author": "",
   "type": "module",
   "main": "dist/entrypoints/cli/index.js",
   "bin": {
-    "summi": "dist/entrypoints/cli/index.js"
+    "nvelop": "dist/entrypoints/cli/index.js"
   },
   "scripts": {
     "build": "tsc",

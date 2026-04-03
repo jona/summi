@@ -12,7 +12,7 @@ import { tmpdir } from "node:os";
 vi.mock("../../../env.js", () => {
   const path = require("node:path");
   const os = require("node:os");
-  const dir = path.join(os.tmpdir(), "summi-init-test-fixture");
+  const dir = path.join(os.tmpdir(), "nvelop-init-test-fixture");
   return {
     DOT_FILE_DIR: dir,
     CONFIG_PATH: path.join(dir, "config.json"),
@@ -20,7 +20,7 @@ vi.mock("../../../env.js", () => {
   };
 });
 
-const tempDir = join(tmpdir(), "summi-init-test-fixture");
+const tempDir = join(tmpdir(), "nvelop-init-test-fixture");
 const configPath = join(tempDir, "config.json");
 const credentialsPath = join(tempDir, "credentials.json");
 

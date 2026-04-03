@@ -26,7 +26,7 @@ import { deleteXBookmarks } from "../../commands/delete.js";
 const program = new Command();
 
 program
-  .name("summi")
+  .name("nvelop")
   .description("Knowledge extraction CLI — ingest, analyze, and export content")
   .version(VERSION);
 
@@ -34,7 +34,7 @@ program
 
 program
   .command("init")
-  .description("Create ~/.summi/config.json with default settings")
+  .description("Create ~/.nvelop/config.json with default settings")
   .action(wrap(init));
 
 // --- Auth ---
@@ -69,7 +69,7 @@ getX
 
 program
   .command("store")
-  .description("Write an Artifact (JSON from stdin) to ~/.summi/docs/")
+  .description("Write an Artifact (JSON from stdin) to ~/.nvelop/docs/")
   .option("--input <file>", "Read from file instead of stdin")
   .action(wrap((opts) => storeDocument(opts)));
 
@@ -91,7 +91,7 @@ program
   .command("export <exporter>")
   .description("Export documents to a knowledge base (json, obsidian, notion)")
   .option("--vault <path>", "Obsidian vault path")
-  .option("--folder <name>", "Subfolder in vault (default: summi)")
+  .option("--folder <name>", "Subfolder in vault (default: nvelop)")
   .option("--token <token>", "Notion integration token")
   .option("--database <id>", "Notion database ID")
   .option("--output <file>", "Output file (json exporter)")
@@ -101,7 +101,7 @@ program
 
 program
   .command("ingest <source> <resource>")
-  .description("Ingest content from a source (e.g. summi ingest x bookmarks)")
+  .description("Ingest content from a source (e.g. nvelop ingest x bookmarks)")
   .option("--limit <n>", "Max items to fetch", parseInt)
   .option("--since <duration>", "Only items after duration (e.g. 3d)")
   .option(
@@ -146,12 +146,12 @@ delX
 
 program
   .command("list")
-  .description("List all documents in ~/.summi/docs/")
+  .description("List all documents in ~/.nvelop/docs/")
   .action(wrap(list));
 
 program
   .command("show <path>")
-  .description("Print a document (e.g. summi show x/bookmarks/123)")
+  .description("Print a document (e.g. nvelop show x/bookmarks/123)")
   .option("--meta", "Print meta.json")
   .option("--analysis", "Print analysis.md")
   .option("--refs", "Print refs/")

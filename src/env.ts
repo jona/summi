@@ -29,7 +29,7 @@ export function getClientId(): string {
   if (!clientId) {
     throw new Error(
       "Missing X_APP_CLIENT_ID.\n" +
-        "Add it to ~/.summi/credentials.json or set the X_APP_CLIENT_ID env var.\n" +
+        "Add it to ~/.nvelop/credentials.json or set the X_APP_CLIENT_ID env var.\n" +
         "Get your Client ID from the X Developer Portal."
     );
   }
@@ -39,7 +39,7 @@ export function getClientId(): string {
 export const X_AUTHORIZE_URL = "https://x.com/i/oauth2/authorize";
 export const X_TOKEN_URL = "https://api.x.com/2/oauth2/token";
 export const X_USERS_ME_URL = "https://api.x.com/2/users/me";
-export const DOT_FILE_DIR = join(homedir(), ".summi");
+export const DOT_FILE_DIR = join(homedir(), ".nvelop");
 export const CREDENTIALS_PATH = join(DOT_FILE_DIR, "credentials.json");
 export const CONFIG_PATH = join(DOT_FILE_DIR, "config.json");
 export const DOCS_DIR = join(DOT_FILE_DIR, "docs");
