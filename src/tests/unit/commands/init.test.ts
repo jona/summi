@@ -16,11 +16,13 @@ vi.mock("../../../env.js", () => {
   return {
     DOT_FILE_DIR: dir,
     CONFIG_PATH: path.join(dir, "config.json"),
+    CREDENTIALS_PATH: path.join(dir, "credentials.json"),
   };
 });
 
 const tempDir = join(tmpdir(), "summi-init-test-fixture");
 const configPath = join(tempDir, "config.json");
+const credentialsPath = join(tempDir, "credentials.json");
 
 vi.mock("../../../events.js", () => ({
   bus: { emit: vi.fn() },
@@ -56,6 +58,12 @@ describe("init", () => {
       text: `Created ${configPath}`,
       style: "success",
     });
+
+    expect(existsSync(credentialsPath)).toBe(true);
+    const credText = readFileSync(credentialsPath, "utf-8");
+    expect(credText).toContain("X_APP_CLIENT_ID");
+    expect(credText).toContain("ANTHROPIC_API_KEY");
+    expect(credText).toContain("OPENAI_API_KEY");
   });
 
   it("throws when config already exists", async () => {

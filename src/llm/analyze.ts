@@ -43,9 +43,8 @@ function assertApiKey(providerName: string): void {
   if (!envVar) return;
   if (!process.env[envVar]) {
     throw new Error(
-      `Missing ${envVar} environment variable.\n` +
-        `Set it to use the ${providerName} provider:\n` +
-        `  export ${envVar}=your_api_key`
+      `Missing ${envVar}.\n` +
+        `Add it to ~/.summi/credentials.json or set the ${envVar} env var.`
     );
   }
 }

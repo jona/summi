@@ -1,15 +1,36 @@
 import { join } from "node:path";
 import { homedir } from "node:os";
+import { readFileSync } from "node:fs";
 
 export const VERSION = "0.1.0";
+
+const SECRET_KEYS = ["X_APP_CLIENT_ID", "ANTHROPIC_API_KEY", "OPENAI_API_KEY"];
+
+export function parseJsonc(text: string): unknown {
+  return JSON.parse(text.replace(/^\s*\/\/.*$/gm, ""));
+}
+
+export function loadSecrets(): void {
+  try {
+    const text = readFileSync(CREDENTIALS_PATH, "utf-8");
+    const data = parseJsonc(text) as Record<string, unknown>;
+    for (const key of SECRET_KEYS) {
+      if (typeof data[key] === "string" && data[key] && !process.env[key]) {
+        process.env[key] = data[key];
+      }
+    }
+  } catch {
+    // credentials.json doesn't exist or is invalid — fall through to process.env
+  }
+}
 
 export function getClientId(): string {
   const clientId = process.env.X_APP_CLIENT_ID;
   if (!clientId) {
     throw new Error(
-      "Missing X_APP_CLIENT_ID environment variable.\n" +
-        "Set it to your X app's Client ID from the Developer Portal.\n" +
-        "  export X_APP_CLIENT_ID=your_client_id"
+      "Missing X_APP_CLIENT_ID.\n" +
+        "Add it to ~/.summi/credentials.json or set the X_APP_CLIENT_ID env var.\n" +
+        "Get your Client ID from the X Developer Portal."
     );
   }
   return clientId;

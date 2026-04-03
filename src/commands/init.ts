@@ -1,5 +1,5 @@
 import { writeFileSync, existsSync, mkdirSync } from "node:fs";
-import { DOT_FILE_DIR, CONFIG_PATH } from "../env.js";
+import { DOT_FILE_DIR, CONFIG_PATH, CREDENTIALS_PATH } from "../env.js";
 import { bus } from "../events.js";
 
 const DEFAULT_CONFIG = {
@@ -50,4 +50,29 @@ export async function init(): Promise<void> {
     text: `Created ${CONFIG_PATH}`,
     style: "success",
   });
+
+  if (!existsSync(CREDENTIALS_PATH)) {
+    writeFileSync(
+      CREDENTIALS_PATH,
+      CREDENTIALS_TEMPLATE,
+      { encoding: "utf-8", mode: 0o600 }
+    );
+    bus.emit("output:message", {
+      text: `Created ${CREDENTIALS_PATH}`,
+      style: "success",
+    });
+  }
 }
+
+const CREDENTIALS_TEMPLATE = `{
+  // X App Client ID from the Developer Portal
+  // https://developer.x.com/en/portal/dashboard
+  "X_APP_CLIENT_ID": "",
+
+  // Anthropic API key for Claude-powered analysis
+  "ANTHROPIC_API_KEY": "",
+
+  // OpenAI API key (alternative to Anthropic)
+  "OPENAI_API_KEY": ""
+}
+`;
